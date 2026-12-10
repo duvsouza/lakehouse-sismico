@@ -1,0 +1,31 @@
+# Databricks Asset Bundle · Lakehouse Sísmico
+# Docs: https://docs.databricks.com/dev-tools/bundles/
+bundle:
+  name: lakehouse_sismico
+
+include:
+  - resources/*.yml
+
+variables:
+  ano:
+    description: Ano de referência da ingestão (parâmetro `ano` da Bronze)
+    default: "2025"
+  extrair:
+    description: "`sim` chama a API; `nao` usa os arquivos que já estão no landing (plano B)"
+    default: "sim"
+
+targets:
+  # Desenvolvimento: recursos ganham o prefixo "[dev <usuario>]",
+  # agendamentos ficam pausados e tudo vai para a pasta do usuário.
+  dev:
+    mode: development
+    default: true
+    # Defina o host aqui OU use um profile do ~/.databrickscfg (databricks auth login):
+    # workspace:
+    #   host: https://<seu-workspace>.cloud.databricks.com
+
+  prod:
+    mode: production
+    workspace:
+      # host: https://<seu-workspace>.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
